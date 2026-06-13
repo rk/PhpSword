@@ -1,0 +1,7 @@
+/vendor/
+/.phpunit.cache/
+/.php-cs-fixer.cache
+/_doc/
+/_doc/PySword/
+/tests/resources/*.zip
+/tests/resources/modules/
