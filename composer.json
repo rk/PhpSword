@@ -1,5 +1,6 @@
 {
     "name": "rk/php-sword",
+    "version": "0.2.6",
     "description": "A PHP library for reading SWORD project Bible modules. Inspired by PySword.",
     "type": "library",
     "license": "MIT",

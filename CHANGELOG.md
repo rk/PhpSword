@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.2.6] - 2026-06-13
+
+Feature parity with PySword 0.2.6.
+
 ### Added
 
 - PHP 8.4 dev toolchain: PHPUnit, PHPStan, and PHP-CS-Fixer with Composer scripts.
