@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace rk\PhpSword\Tests;
 
 use PHPUnit\Framework\TestCase;
-use rk\PhpSword\Tests\Support\Phase2Skipped;
+use rk\PhpSword\SwordModuleType;
 
 use function rk\PhpSword\pathLikeToStr;
 
@@ -14,11 +14,22 @@ use function rk\PhpSword\pathLikeToStr;
  */
 final class UtilsTest extends TestCase
 {
-    use Phase2Skipped;
-
     public function testPathLikeObject(): void
     {
-        $this->skipUntilPhase2();
+        $pathLikeObject = new class('test' . DIRECTORY_SEPARATOR . 'path') implements \Stringable {
+            public function __construct(private string $path)
+            {
+            }
+
+            public function __toString(): string
+            {
+                return $this->path;
+            }
+        };
+
+        $result = pathLikeToStr($pathLikeObject);
+
+        $this->assertSame('test' . DIRECTORY_SEPARATOR . 'path', $result);
     }
 
     public function testPathObject(): void
@@ -41,7 +52,7 @@ final class UtilsTest extends TestCase
 
     public function testUnicodeObject(): void
     {
-        $this->skipUntilPhase2();
+        $this->markTestSkipped('Python 2 unicode-only test; not applicable in PHP.');
     }
 
     public function testInvalidType(): void

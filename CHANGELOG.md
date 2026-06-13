@@ -15,9 +15,25 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - PHPUnit port of all upstream PySword test cases plus a KJV integration test.
 - `DownloadBibles` helper to fetch SWORD module fixtures on demand.
 - CI workflow, `.gitattributes` export-ignore rules, and local `_doc/wiki` documentation.
+- Full PySword runtime port: `Canons`, `BibleStructure`, module readers (ztext/rawtext),
+  `SwordModules`, cleaners (OSIS/GBF/ThML), and Sapphire II cipher.
+
+### Changed
+
+- Phase 2 implementation replaces Phase 1 stubs; all non-skipped tests assert real behavior.
+- CI downloads bible fixtures before running the integration test group.
+- FinPR `testLoadFinprZip` expected verse text captured from the downloaded module
+  (includes trailing space present in the module data; PySword runtime matches).
+
+### Known limitations
+
+- **ChiPinyin fixture unavailable:** `testLoadChipinyinZip` remains skipped. The CrossWire/Xiphos
+  FTP mirror (`ftp://ftp.xiphos.org/zip/chipinyin.zip`) is unreachable and no working HTTP mirror
+  was found, so `chipinyin.zip` cannot be downloaded and the test cannot be repaired until a
+  substitute source is identified.
 
 ### Why
 
-Phase 1 establishes the development foundation and a faithful test specification
-translated from PySword. Implementation tests are intentionally skipped so Phase 2
-can focus on feature parity without rework of the test harness.
+Phase 1 established the development foundation and a faithful test specification
+translated from PySword. Phase 2 delivers feature parity with PySword so SWORD
+modules can be read natively in PHP without changing the frozen test harness.

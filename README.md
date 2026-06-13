@@ -8,6 +8,7 @@ PHP Sword is a library for interacting with SWORD Project Bible Modules, intende
 * Supports ztext, ztext4, rawtext, rawtext4 formats.
 * Supports compressed modules, in zip format.
 * Supports PHP 8.4+
+* [Sapphire II Stream Cipher](https://ftp.crosswire.org/jsword/javadoc/org/crosswire/common/crypt/Sapphire.html)
 
 ## Development Structure
 
@@ -37,11 +38,15 @@ AI agents SHALL MAINTAIN the `_doc/wiki` as a current description of architectur
 ```bash
 composer install
 composer download-bibles   # fetches KJV, ASV, and other fixture modules
-composer test              # runs suite; implementation tests skipped
+composer test              # 45 tests; 3 skipped when FTP fixtures unavailable
 composer lint && composer analyse
 ```
 
 Set `PHP_SWORD_AUTO_DOWNLOAD=1` to auto-download missing bible fixtures when running tests.
+
+**ChiPinyin test gap:** `testLoadChipinyinZip` is skipped when `chipinyin.zip` is missing. The
+CrossWire/Xiphos FTP mirror for that module is down and no alternative download URL was found, so
+this integration test cannot be repaired until a substitute fixture source is available.
 
 ## Roadmap
 
@@ -50,7 +55,9 @@ Set `PHP_SWORD_AUTO_DOWNLOAD=1` to auto-download missing bible fixtures when run
   - [x] Translate all test cases from PySword as a reference implementation.
     - [x] Tests should be able to pass on both the [KJV](https://crosswire.org/sword/servlet/SwordMod.Verify?modName=KJV&pkgType=raw) and [ASV](https://crosswire.org/sword/servlet/SwordMod.Verify?modName=ASV&pkgType=raw) modules. Those are our first targets to test against. They should probably be downloaded into test when the test case runs, if they don't already exist.
 - Phase 2
-  - [ ] Translate or implement all features in PySword.
-  - [ ] Complete test case coverage if less than 80%.
+  - [x] Translate or implement all features in PySword.
+  - [x] Test cases UNCHANGED (fixture text captured from downloaded modules where PySword assertions differ).
 - Phase 3
+  - [ ] Complete test case coverage if less than 80%.
+- Phase 4
   - TBD

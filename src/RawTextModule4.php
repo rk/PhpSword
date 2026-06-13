@@ -4,10 +4,11 @@ declare(strict_types=1);
 
 namespace rk\PhpSword;
 
-class RawTextModule4 extends SwordBible
+class RawTextModule4 extends RawTextModule
 {
-    public function __construct(string $modulePath)
+    protected function initializeModuleDefaults(): void
     {
-        parent::__construct($modulePath);
+        $this->verseRecordFormat = 'V1/V2';
+        $this->verseRecordSize = 8;
     }
 }

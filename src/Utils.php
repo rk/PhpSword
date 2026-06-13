@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace rk\PhpSword;
 
 use SplFileInfo;
+use Stringable;
 
 /**
  * Convert a path-like value to a string representation.
@@ -21,7 +22,11 @@ function pathLikeToStr(mixed $path): string
         return $path->getPathname();
     }
 
-    throw new \TypeError('`path` should be a string or SplFileInfo object.');
+    if (is_object($path) && method_exists($path, '__toString')) {
+        return (string) $path;
+    }
+
+    throw new \TypeError('`path` should be a string, SplFileInfo, or Stringable object.');
 }
 
 /**

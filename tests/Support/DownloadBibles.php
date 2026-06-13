@@ -13,6 +13,7 @@ final class DownloadBibles
 {
     /** @var list<array{0: string, 1: string}> */
     private const BIBLES = [
+        // ChiPinyin: FTP mirror unreachable; no HTTP substitute found (see README / CHANGELOG).
         ['ftp://ftp.xiphos.org/zip/chipinyin.zip', 'chipinyin.zip'],
         ['ftp://ftp.xiphos.org/zip/bsv.zip', 'bsv.zip'],
         ['http://www.crosswire.org/ftpmirror/pub/sword/packages/rawzip/FinPR.zip', 'FinPR.zip'],
@@ -29,8 +30,23 @@ final class DownloadBibles
 
     public static function run(bool $quiet = false): void
     {
+        $failures = [];
         foreach (self::BIBLES as [$url, $filename]) {
-            self::getAndExtract($url, $filename, $quiet);
+            try {
+                self::getAndExtract($url, $filename, $quiet);
+            } catch (\RuntimeException $e) {
+                $failures[] = sprintf('%s: %s', $filename, $e->getMessage());
+                if (!$quiet) {
+                    fwrite(STDERR, sprintf("Warning: %s\n", $failures[count($failures) - 1]));
+                }
+            }
+        }
+
+        if ($failures !== []) {
+            fwrite(STDERR, sprintf(
+                "Download completed with %d failure(s). HTTP CrossWire modules may still be available.\n",
+                count($failures),
+            ));
         }
     }
 
