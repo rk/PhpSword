@@ -5,3 +5,4 @@
 /_doc/PySword/
 /tests/resources/*.zip
 /tests/resources/modules/
+/tests/resources/mods.d/

@@ -27,7 +27,7 @@ AI agents SHALL MAINTAIN the `_doc/wiki` as a current description of architectur
 - A feature-complete translation of PySword in PHP.
 - It SHOULD be idiomatic PHP.
 - It MUST use minimal or preferably NO 3rd party packages except during development.
-- It MUST adhere to [PSR-4](http://www.php-fig.org/psr/psr-4/) and [PSR-2](http://www.php-fig.org/psr/psr-2/) standards.
+- It MUST adhere to [PSR-4](http://www.php-fig.org/psr/psr-4/) and [PER3.0](https://github.com/php-fig/per-coding-style/blob/3.0.0/spec.md) standards.
 - It MUST adhere to SemVer.
 - It SHOULD document/DocBlock anything that requires additional context.
 - It MUST [exclude non-essential files using .gitattributes](_doc/ignore_non_essentials.md).

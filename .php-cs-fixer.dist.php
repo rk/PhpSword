@@ -11,7 +11,7 @@ $finder = PhpCsFixer\Finder::create()
 return (new PhpCsFixer\Config())
     ->setRiskyAllowed(true)
     ->setRules([
-        '@PSR2' => true,
+        '@PER-CS3.0' => true,
         'declare_strict_types' => true,
     ])
     ->setFinder($finder);

@@ -16,10 +16,8 @@ final class UtilsTest extends TestCase
 {
     public function testPathLikeObject(): void
     {
-        $pathLikeObject = new class('test' . DIRECTORY_SEPARATOR . 'path') implements \Stringable {
-            public function __construct(private string $path)
-            {
-            }
+        $pathLikeObject = new class ('test' . DIRECTORY_SEPARATOR . 'path') implements \Stringable {
+            public function __construct(private string $path) {}
 
             public function __toString(): string
             {

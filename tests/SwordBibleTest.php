@@ -22,7 +22,7 @@ final class SwordBibleTest extends TestCase
 
     public function testInitOnlyOneTestament(): void
     {
-        $bible = new class('test_path', SwordModuleType::ZTEXT, 'kjv', 'utf-8', 'OSIS') extends ZTextModule {
+        $bible = new class ('test_path', SwordModuleType::ZTEXT, 'kjv', 'utf-8', 'OSIS') extends ZTextModule {
             protected function loadTestament(string $testamentName): void
             {
                 if ($testamentName === 'ot') {

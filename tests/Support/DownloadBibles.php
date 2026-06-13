@@ -55,7 +55,7 @@ final class DownloadBibles
      */
     public static function expectedZipFilenames(): array
     {
-        return array_map(static fn (array $bible): string => $bible[1], self::BIBLES);
+        return array_map(static fn(array $bible): string => $bible[1], self::BIBLES);
     }
 
     private static function getAndExtract(string $url, string $filename, bool $quiet): void

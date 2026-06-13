@@ -66,9 +66,7 @@ abstract class SwordBible
         $this->setup($modulePath, $versification, $sourceType, $cipherKey);
     }
 
-    protected function initializeModuleDefaults(): void
-    {
-    }
+    protected function initializeModuleDefaults(): void {}
 
     protected function setup(
         string $modulePath,

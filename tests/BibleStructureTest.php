@@ -20,7 +20,7 @@ final class BibleStructureTest extends TestCase
 
     public function testRefToIndicies(): void
     {
-        $bibleStructure = new class('kjv') extends BibleStructure {
+        $bibleStructure = new class ('kjv') extends BibleStructure {
             public int $findBookCallCount = 0;
 
             public function findBook(string $name): array

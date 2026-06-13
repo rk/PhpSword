@@ -40,7 +40,7 @@ class SwordModules
             $pathList = is_array($paths) ? $paths : [$paths];
             try {
                 $this->swordPaths = array_map(
-                    static fn (mixed $path): string => pathLikeToStr($path),
+                    static fn(mixed $path): string => pathLikeToStr($path),
                     $pathList,
                 );
             } catch (\TypeError) {
